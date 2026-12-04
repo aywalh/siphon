@@ -23,6 +23,7 @@
 - 🖼️ **Bilder** in der größten Auflösung, die eine Seite hat. Ein Klick wählt aus, dann **Save**, **Copy** oder **Drag**.
 - 📋 **Copy & Drag:** Fertige Downloads mit **Copy** kopieren und mit Strg+V einfügen. Oder Bild bzw. Titel einfach direkt aus dem Popup in Discord, einen Chat oder einen Ordner ziehen.
 - 👀 **Vorschau:** Videos auf der Seite und deine Downloads zeigen ein Vorschaubild. Beim Drüberfahren läuft eine große Vorschau, ohne Ton.
+- 🐦 **X / Twitter:** Zwei Knöpfe oben rechts an jedem Post, im Look von X. **↓** speichert Video oder Fotos, die **📷 Kamera** macht einen Screenshot vom ganzen Post, egal wie lang. „Mehr anzeigen“ klappt Siphon dafür selbst auf, das Bild landet direkt in der Zwischenablage.
 - 📸 **TikTok-Fotoposts** werden zu einem Video mit Ton.
 - 🖱️ **Rechtsklick** auf ein Video, Bild oder Audio → *Siphon this …*. Das Popup brauchst du dafür nicht.
 - 🔐 **Private Inhalte**, die du selbst sehen darfst, zum Beispiel Videos mit Altersgrenze. Dafür nutzt Siphon deinen Login aus dem Browser.
@@ -38,7 +39,7 @@
 
 Öffne eine Seite mit einem Video und klick auf das Siphon-Symbol. Dann wählst du **Video**, **Audio** oder **Images**, stellst die Qualität ein und klickst auf **Save**. Fertig.
 
-Im Tab **⬇** siehst du deine Downloads. Von dort kopierst du sie mit **Copy** oder ziehst sie direkt raus.
+Im Tab **⬇** siehst du deine Downloads. Von dort kopierst du sie mit **Copy** oder ziehst sie direkt raus. Mehrere auf einmal: die Kreise neben **Copy** anklicken und eine davon ziehen.
 
 Die Dateien landen in **`Downloads\Siphon`**.
 
