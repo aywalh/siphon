@@ -6,6 +6,7 @@
   <a href="https://github.com/aywalh/siphon/releases/latest"><img src="https://img.shields.io/github/v/release/aywalh/siphon?style=for-the-badge&color=007AFF&label=latest" alt="latest release"></a>
   <a href="https://github.com/aywalh/siphon/releases"><img src="https://img.shields.io/github/downloads/aywalh/siphon/total?style=for-the-badge&color=34C759" alt="downloads"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-1d1d1f?style=for-the-badge&logo=windows" alt="Windows 10 / 11">
+  <img src="https://img.shields.io/badge/Linux-1d1d1f?style=for-the-badge&logo=linux&logoColor=white" alt="Linux">
   <img src="https://img.shields.io/badge/Brave%20%C2%B7%20Chrome%20%C2%B7%20Edge%20%C2%B7%20Opera-1d1d1f?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Brave, Chrome, Edge, Opera">
 </p>
 
@@ -47,12 +48,11 @@ Die Dateien landen in **`Downloads\Siphon`**.
 
 1. **[Siphon.zip herunterladen](https://github.com/aywalh/siphon/releases/latest/download/Siphon.zip)** und entpacken.
    Leg den Ordner an einen festen Platz, zum Beispiel `Dokumente\Siphon`. Er bleibt dort, denn der Browser lädt Siphon direkt aus diesem Ordner.
-2. Im Ordner **`INSTALL.bat`** doppelklicken. Es öffnet sich ein Fenster:
+2. Im Ordner **`Siphon Setup.exe`** doppelklicken. Es öffnet sich ein Fenster:
    - **Links** läuft ein 30-Sekunden-Video, das jeden Klick zeigt. Erst ohne Ton; mit dem ▶ in der Mitte startet es von vorn mit Ton.
    - **Rechts** auf **Install** klicken. Siphon richtet alles ein, was fehlt: Python, ffmpeg, yt-dlp, gallery-dl und deno.
 3. Fertig? Dann erscheinen rechts Kacheln für jeden Browser auf deinem PC (Brave, Chrome, Edge, Opera, Vivaldi).
-   Ein Klick öffnet direkt die Erweiterungsseite des Browsers. Dort den **Entwicklermodus** einschalten, auf **Entpackte Erweiterung laden** klicken und den **Siphon**-Ordner auswählen.
-   Den Ordner zeigt dir der Knopf **Open the Siphon folder**.
+   Ein Klick öffnet direkt die Erweiterungsseite des Browsers und kopiert den richtigen Ordnerpfad. Dort den **Entwicklermodus** einschalten, auf **Entpackte Erweiterung laden** klicken, **Strg+V** drücken und **Ordner auswählen**.
 4. Siphon in der Symbolleiste anpinnen (🧩 → 📌), das Popup öffnen und auf **Start Siphon** klicken.
 
 <p align="center"><img src="assets/setup.png" alt="Das Installations-Fenster: links das Video, rechts die Installation" width="100%"></p>
@@ -65,7 +65,35 @@ Im Ordner `Siphon\helper` die Datei `install.bat` doppelklicken. Sie macht dasse
 </details>
 
 > [!TIP]
-> Windows SmartScreen meldet „Der Computer wurde durch Windows geschützt“? Klick auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Das kommt, weil `INSTALL.bat` nicht signiert ist.
+> Windows SmartScreen meldet „Der Computer wurde durch Windows geschützt“? Klick auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Das kommt, weil `Siphon Setup.exe` (noch) nicht signiert ist.
+
+## 🐧 Linux
+
+Siphon läuft dort genauso, nur das Setup ist ein Skript statt eines Fensters.
+
+1. **[Siphon.zip herunterladen](https://github.com/aywalh/siphon/releases/latest/download/Siphon.zip)** und entpacken. Den Ordner an einem festen Platz lassen.
+2. Setup starten: Rechtsklick auf **`Siphon Setup.sh`** → **Als Programm ausführen**. Oder im Terminal: `bash ~/Downloads/Siphon/"Siphon Setup.sh"`
+3. Das Setup holt, was fehlt, und fragt vorher:
+   - Python und ffmpeg über die Paketverwaltung (apt, dnf, pacman oder zypper). Dafür fragt es nach deinem Passwort.
+   - yt-dlp, gallery-dl und deno landen in einem eigenen Ordner (`~/.local/share/siphon`), dein System-Python bleibt unberührt.
+4. Am Ende ist der Ordnerpfad schon kopiert. Im Browser `chrome://extensions` öffnen (oder `edge://`, `brave://`, `opera://`, `vivaldi://extensions`), **Entwicklermodus** an, **Entpackte Erweiterung laden**, dann **Strg+L**, einfügen und auswählen.
+5. Siphon anpinnen, Popup öffnen, **Start Siphon**.
+
+Die Downloads landen in `~/Downloads/Siphon Downloads`, wenn Siphon selbst in `~/Downloads/Siphon` liegt, sonst in `~/Downloads/Siphon`.
+
+> [!NOTE]
+> Browser als **Flatpak** oder **Snap** (z. B. Chromium aus dem Snap Store) dürfen keine Programme außerhalb ihrer Sandbox starten. Dort funktioniert **Start Siphon** nicht. Nimm die Version direkt vom Hersteller (`.deb`/`.rpm`) oder starte den Helper von Hand: `~/.local/share/siphon/venv/bin/python ~/Downloads/Siphon/helper/siphon.py`.
+> Ziehen aus dem Popup gibt es bisher nur unter Windows. **Copy** geht unter Linux mit `wl-clipboard` oder `xclip`.
+
+## 🦊 Firefox und LibreWolf
+
+Das Setup ist dasselbe: **`Siphon Setup.exe`** ausführen und **Install** klicken. Danach erscheinen auch Kacheln für Firefox und LibreWolf. Die Firefox-Version steckt im Ordner **`Siphon\firefox`**.
+
+- **Zum Ausprobieren (jeder Firefox):** Kachel anklicken, es öffnet sich `about:debugging`. Dort **Temporäres Add-on laden** und die Datei `Siphon\firefox\manifest.json` auswählen. Firefox vergisst so geladene Add-ons beim Neustart.
+- **Dauerhaft in LibreWolf, Firefox ESR, Developer Edition oder Nightly:** In `about:config` den Wert `xpinstall.signatures.required` auf `false` setzen. Dann **[Siphon-Firefox.xpi](https://github.com/aywalh/siphon/releases/latest/download/Siphon-Firefox.xpi)** herunterladen und in `about:addons` über ⚙ → **Add-on aus Datei installieren** auswählen.
+- **Dauerhaft im normalen Firefox:** Der installiert nur von Mozilla signierte Add-ons. Bis Siphon dort signiert ist, bleibt nur der temporäre Weg.
+
+Nach dem Laden das Siphon-Symbol anklicken und **Start Siphon** drücken, genau wie in Chrome.
 
 ## 🔄 Updates
 
@@ -79,12 +107,12 @@ Laufende Downloads lass vorher fertig werden. Deine Einstellungen und deine Date
 
 | Problem | Lösung |
 |---|---|
-| Popup zeigt **Siphon is off** | Auf **Start Siphon** klicken. Klappt das nicht, `INSTALL.bat` nochmal ausführen. |
+| Popup zeigt **Siphon is off** | Auf **Start Siphon** klicken. Klappt das nicht, `Siphon Setup.exe` nochmal ausführen. |
 | Eine Seite wird nicht erkannt | Seite neu laden (F5) und es nochmal versuchen. Oder Rechtsklick direkt aufs Video → *Siphon this video*. |
-| YouTube / TikTok geht plötzlich nicht mehr | Das liegt meistens an einer Änderung auf der Seite. Auf ein Update warten oder `INSTALL.bat` nochmal ausführen, das holt das neueste yt-dlp. |
+| YouTube / TikTok geht plötzlich nicht mehr | Das liegt meistens an einer Änderung auf der Seite. Auf ein Update warten oder `Siphon Setup.exe` nochmal ausführen, das holt das neueste yt-dlp. |
 | Privates Video geht nicht | Im Popup **Use my login** einschalten und auf der Seite eingeloggt sein. |
-| Status zeigt **no ffmpeg** | `INSTALL.bat` nochmal ausführen und den Browser einmal neu starten. |
-| Ordner verschoben | `INSTALL.bat` im neuen Ordner ausführen und die Erweiterung neu laden. |
+| Status zeigt **no ffmpeg** | `Siphon Setup.exe` nochmal ausführen und den Browser einmal neu starten. |
+| Ordner verschoben | `Siphon Setup.exe` im neuen Ordner ausführen und die Erweiterung neu laden. |
 | Symbol zeigt rotes **!** nach Rechtsklick | Dort wurde nichts gefunden, oder Siphon ist aus. |
 
 ## 🔒 Privatsphäre
@@ -92,7 +120,7 @@ Laufende Downloads lass vorher fertig werden. Deine Einstellungen und deine Date
 - Alles läuft **auf deinem PC**. Es gibt keinen Account, keinen Server und kein Tracking.
 - Der Helfer hört nur auf `127.0.0.1` und nimmt nur Anfragen von Browser-Erweiterungen an.
 - **Use my login** reicht die Cookies der aktuellen Seite nur an den lokalen Helfer weiter. Er löscht sie nach dem Download wieder.
-- Ins Internet geht nur die Anfrage an die Seite, von der du lädst. Dazu kommt höchstens einmal pro Stunde eine Abfrage an GitHub, ob es ein Update gibt.
+- Ins Internet geht nur die Anfrage an die Seite, von der du lädst. Dazu kommt höchstens einmal pro Stunde eine Abfrage an GitHub, ob es ein Update gibt. Einmal am Tag schaut Siphon bei PyPI nach einem neueren yt-dlp, das ab dem nächsten Start benutzt wird.
 
 ## 🗑️ Deinstallieren
 
