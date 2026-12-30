@@ -20,6 +20,7 @@
 ## ✨ Was Siphon kann
 
 - 🎬 **Videos** in bis zu 4K. YouTube, TikTok, Instagram, Pinterest, X, Reddit, Twitch, Vimeo, Facebook und über 1800 weitere Seiten.
+- ✂️ **Nur ein Teil:** Aus einem langen Video nur die Minuten laden, die du brauchst, auf die Sekunde genau. Geht auch bei Audio.
 - 🎵 **Audio als MP3** mit Cover und Titel. Ideal für Musik, Podcasts, SoundCloud und Bandcamp.
 - 🖼️ **Bilder** in der größten Auflösung, die eine Seite hat. Ein Klick wählt aus, dann **Save**, **Copy** oder **Drag**.
 - 📋 **Copy & Drag:** Fertige Downloads mit **Copy** kopieren und mit Strg+V einfügen. Oder Bild bzw. Titel einfach direkt aus dem Popup in Discord, einen Chat oder einen Ordner ziehen.
@@ -27,6 +28,8 @@
 - 🐦 **X / Twitter:** Zwei Knöpfe oben rechts an jedem Post, im Look von X. **↓** speichert Video oder Fotos, die **📷 Kamera** macht einen Screenshot vom ganzen Post, egal wie lang. „Mehr anzeigen“ klappt Siphon dafür selbst auf, das Bild landet direkt in der Zwischenablage.
 - 📸 **TikTok-Fotoposts** werden zu einem Video mit Ton.
 - 🖱️ **Rechtsklick** auf ein Video, Bild oder Audio → *Siphon this …*. Das Popup brauchst du dafür nicht.
+- 📡 **Auch auf Seiten, die niemand kennt:** Siphon findet Videos, die als Stream laufen oder in einem eingebetteten Player stecken, zum Beispiel in Discord-Quests.
+- 🔁 **Wiederholt von selbst:** Bricht ein Download ab, versucht Siphon es automatisch noch mal.
 - 🔐 **Private Inhalte**, die du selbst sehen darfst, zum Beispiel Videos mit Altersgrenze. Dafür nutzt Siphon deinen Login aus dem Browser.
 - 🔄 **Updates mit einem Klick** direkt im Popup.
 
@@ -39,6 +42,8 @@
 </p>
 
 Öffne eine Seite mit einem Video und klick auf das Siphon-Symbol. Dann wählst du **Video**, **Audio** oder **Images**, stellst die Qualität ein und klickst auf **Save**. Fertig.
+
+**Nur ein Teil:** **Only a part** anklicken und Anfang und Ende wählen, mit dem Regler, als Zeit eingetippt oder mit **Now** genau an der Stelle, an der das Video gerade steht. Der Knopf zeigt dann, wie lang der Teil wird. Dafür muss die Länge des Videos bekannt sein, bei Livestreams und ganzen Playlists gibt es die Auswahl nicht.
 
 Im Tab **⬇** siehst du deine Downloads. Von dort kopierst du sie mit **Copy** oder ziehst sie direkt raus. Mehrere auf einmal: die Kreise neben **Copy** anklicken und eine davon ziehen.
 
@@ -101,6 +106,8 @@ Nach dem Laden das Siphon-Symbol anklicken und **Start Siphon** drücken, genau 
 
 Gibt es eine neue Version, zeigt das Popup oben **Update**. Ein Klick genügt: Siphon lädt die neue Version von hier, prüft sie und ersetzt die alten Dateien. Dabei bringt es auch yt-dlp & Co. auf den neuesten Stand und startet sich neu.
 
+Hast du die Dateien selbst durch eine neuere Version ersetzt, lädt Siphon sie in Chrome, Brave, Edge und Opera beim nächsten Öffnen des Popups von allein. Das Popup geht dabei einmal kurz zu.
+
 Laufende Downloads lass vorher fertig werden. Deine Einstellungen und deine Dateien bleiben erhalten.
 
 ## 🛟 Wenn etwas nicht geht
@@ -113,13 +120,15 @@ Laufende Downloads lass vorher fertig werden. Deine Einstellungen und deine Date
 | Privates Video geht nicht | Im Popup **Use my login** einschalten und auf der Seite eingeloggt sein. |
 | Status zeigt **no ffmpeg** | `Siphon Setup.exe` nochmal ausführen und den Browser einmal neu starten. |
 | Ordner verschoben | `Siphon Setup.exe` im neuen Ordner ausführen und die Erweiterung neu laden. |
-| Symbol zeigt rotes **!** nach Rechtsklick | Dort wurde nichts gefunden, oder Siphon ist aus. |
+| Symbol zeigt rotes **!** nach Rechtsklick | Dort wurde nichts gefunden, oder Siphon ist aus. Starte das Video neu und versuch es noch mal, während es läuft. |
+| Netflix, Disney+ und Co. gehen nicht | Diese Videos sind kopiergeschützt (DRM). Siphon kann sie nicht speichern. |
 
 ## 🔒 Privatsphäre
 
 - Alles läuft **auf deinem PC**. Es gibt keinen Account, keinen Server und kein Tracking.
 - Der Helfer hört nur auf `127.0.0.1` und nimmt nur Anfragen von Browser-Erweiterungen an.
 - **Use my login** reicht die Cookies der aktuellen Seite nur an den lokalen Helfer weiter. Er löscht sie nach dem Download wieder.
+- Schlägt ein Download fehl, merkt sich Siphon Link und Grund in einer kleinen Datei auf deinem PC (`errors.log`, höchstens 100 Einträge, unter Windows in `%LOCALAPPDATA%\Siphon`). Sie wird nirgendwohin geschickt.
 - Ins Internet geht nur die Anfrage an die Seite, von der du lädst. Dazu kommt höchstens einmal pro Stunde eine Abfrage an GitHub, ob es ein Update gibt. Einmal am Tag schaut Siphon bei PyPI nach einem neueren yt-dlp, das ab dem nächsten Start benutzt wird.
 
 ## 🗑️ Deinstallieren
